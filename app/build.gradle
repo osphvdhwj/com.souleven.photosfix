@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.souleven.photosfix'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.souleven.photosfix'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '3.0'
+        resConfigs "en"
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['/META-INF/*.kotlin_module', '**/kotlin/**']
+        }
+    }
+}
+
+repositories {
+    maven { url 'https://jitpack.io' }
+    mavenCentral()
+}
+
+dependencies {
+
+    def libsuVersion = '3.2.1'
+    implementation 'io.github.neonorbit:dexplore:1.4.4'
+
+
+    compileOnly 'de.robv.android.xposed:api:82'
+}
